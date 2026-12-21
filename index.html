@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>கற்போம்: இந்தி + ஆங்கிலம்</title>
-<meta name="claude:search" content="A teacher-style game app for a Tamil speaker learning Hindi from zero and English from a tested starting level. Placement test, step-by-step daily classes with pictures and sound, games, a weekly test, an AI conversation partner, and a daily progress report saying what improved and what to work on. Progress is saved. Similar to Duolingo.">
+<meta name="claude:search" content="A teacher-style speaking game app for a Tamil speaker learning Hindi from zero (pronunciation-first) and English from a tested starting level, with a live phone-call style AI voice conversation partner.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta+Malar:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#f2f4fa;--surface:#fff;--ink:#1d2550;--mute:#5d668f;--line:#d5daee;--accent:#2f4bd0;--on:#fff;--good:#1c7a52;--bad:#b3322f;--hi:#ffd45e;
@@ -14,6 +14,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Mukta Malar",system-ui,sans-serif;font-size:17px;line-height:1.5}
 .dv{font-family:"Tiro Devanagari Hindi",serif}
+.dv-sub{font-family:"Tiro Devanagari Hindi",serif;font-size:.95rem;color:var(--mute);margin-top:4px}
 main{max-width:600px;margin:0 auto;padding:16px 16px 40px}
 h1{font-size:1.35rem;margin:0 0 10px;font-weight:800}
 .sub{color:var(--mute);margin:0}
@@ -35,12 +36,12 @@ nav button[aria-selected="true"]{background:var(--accent);color:var(--on)}
 .xb{border:0;background:none;color:var(--accent);font-size:1rem;font-weight:800;cursor:pointer}
 .tag{display:inline-block;border:1.5px solid;border-radius:20px;padding:0 12px;font-weight:600;margin-bottom:10px}.th{color:#c2500f}.te{color:var(--accent)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;text-align:center;margin-bottom:14px}
-.em{font-size:4.2rem;line-height:1.1}.big{font-size:2rem;line-height:1.4}.r{color:var(--accent);font-weight:600}.ta{font-size:1.25rem}.card hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.em{font-size:4.2rem;line-height:1.1}.big{font-size:1.95rem;line-height:1.35;font-weight:800}.r{color:var(--accent);font-weight:600}.ta{font-size:1.2rem}.card hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .opts{display:grid;gap:10px}
-.opt{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:13px 14px;text-align:left;cursor:pointer;font-size:1.05rem}
+.opt{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:13px 14px;text-align:left;cursor:pointer;font-size:1.08rem;font-weight:600}
 .opt.ok{border-color:var(--good);background:var(--good);color:var(--bg)}.opt.no{border-color:var(--bad);background:var(--bad);color:var(--bg)}
 .line{min-height:56px;border-bottom:2px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;padding:8px 0;margin-bottom:14px}
-.w{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:1.1rem}.w.u{opacity:.25}
+.w{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:1.1rem;font-weight:600}.w.u{opacity:.25}
 .bank{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .fb{border-radius:12px;padding:12px 14px;margin-top:14px}.fb.g{background:color-mix(in srgb,var(--good) 18%,var(--surface));border:2px solid var(--good)}.fb.b{background:color-mix(in srgb,var(--bad) 18%,var(--surface));border:2px solid var(--bad)}
 .say{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer;flex:none}
@@ -50,9 +51,28 @@ nav button[aria-selected="true"]{background:var(--accent);color:var(--on)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .bars{display:flex;gap:8px;align-items:flex-end;height:90px;margin:8px 0}.bars div{flex:1;text-align:center;font-size:.8rem;color:var(--mute)}.bars i{display:block;background:var(--good);border-radius:6px 6px 0 0;min-height:3px}
 .ln{padding:6px 0;border-bottom:1px solid var(--line)}.ln:last-child{border:0}
-.msg{border-radius:12px;padding:10px 12px;margin-bottom:8px;white-space:pre-wrap}.msg.user{background:var(--accent);color:var(--on);margin-left:36px}.msg.assistant{background:var(--surface);border:1px solid var(--line);margin-right:12px}.msg .say{margin-top:6px;display:block}
+.msg{border-radius:12px;padding:10px 12px;margin-bottom:8px;white-space:pre-wrap;font-size:.98rem}.msg.user{background:var(--accent);color:var(--on);margin-left:36px}.msg.assistant{background:var(--surface);border:1px solid var(--line);margin-right:12px}.msg .say{margin-top:6px;display:inline-block}
 .inp{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--surface);color:var(--ink)}
 .note{color:var(--mute);font-size:.9rem;margin-top:22px}.reset{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:0}
+
+/* Telephone Call UI */
+.call-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 14px;text-align:center;margin-bottom:14px}
+.call-avatar{width:88px;height:88px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:color-mix(in srgb,var(--accent) 14%,var(--surface));border:3px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
+.call-avatar.listening{border-color:var(--good);box-shadow:0 0 0 8px color-mix(in srgb,var(--good) 22%,transparent);animation:pulse 1.3s infinite}
+.call-avatar.speaking{border-color:var(--accent);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 22%,transparent);animation:pulse 1.1s infinite}
+.call-avatar.thinking{border-color:var(--hi);box-shadow:0 0 0 6px color-mix(in srgb,var(--hi) 25%,transparent)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.call-status{font-weight:800;font-size:1.05rem;margin:4px 0}
+.call-timer{color:var(--mute);font-size:.92rem;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.call-live{min-height:28px;color:var(--accent);font-weight:600;font-size:.95rem;margin:6px 0 12px}
+.call-ctrls{display:flex;justify-content:center;gap:14px;align-items:center;margin-top:8px}
+.cbtn{border:0;border-radius:50%;width:64px;height:64px;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.cbtn.start{background:var(--good)}
+.cbtn.end{background:var(--bad)}
+.cbtn.mic{background:var(--accent);width:54px;height:54px;font-size:1.3rem}
+.cbtn.mic.muted{background:var(--mute)}
+.cbtn:disabled{opacity:.45;cursor:not-allowed}
+.toggle-type{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.92rem;margin-top:10px;display:inline-block}
 </style>
 </head>
 <body>
@@ -137,6 +157,7 @@ en:[
 📧|Could you send me an email?|குட் யூ சென்ட் மீ அன் ஈமெயில்?|எனக்கு ஒரு மின்னஞ்சல் அனுப்ப முடியுமா?
 🤝|I agree|ஐ அக்ரீ|நான் ஒப்புக்கொள்கிறேன்
 🤔|Let me think|லெட் மீ திங்க்|நான் யோசிக்கிறேன்`]]};
+
 const PT=`Water|தண்ணீர்|நெருப்பு|வீடு
 Mother|அம்மா|அப்பா|நண்பர்
 Thank you|நன்றி|மன்னிக்கவும்|வணக்கம்
@@ -147,8 +168,19 @@ I am going to work|நான் வேலைக்குப் போகிற�
 Could you help me?|எனக்கு உதவ முடியுமா?|என்னை விடுங்கள்|எனக்குத் தெரியும்
 I have been waiting for an hour|நான் ஒரு மணி நேரமாகக் காத்திருக்கிறேன்|நான் ஒரு மணிக்கு வந்தேன்|நான் ஒரு மணிக்குப் போவேன்
 I would like to book a table|நான் ஒரு மேசையை முன்பதிவு செய்ய விரும்புகிறேன்|நான் ஒரு புத்தகம் வாங்க விரும்புகிறேன்|நான் ஒரு மேசை செய்தேன்`.split("\n");
+
 const ITEMS=[];
-Object.entries(U).forEach(([l,us])=>us.forEach(([nm,s],u)=>s.split("\n").forEach((r,j)=>{const p=r.split("|");ITEMS.push({id:l+u+"_"+j,l,u,nm,e:p[0],t:p[1],r:p[2],ta:p[3],k:p[1].split(" ").length>1?"s":"w"})})));
+Object.entries(U).forEach(([l,us])=>us.forEach(([nm,s],u)=>s.split("\n").forEach((r,j)=>{
+ const p=r.split("|");
+ const mainText=l==="hi"?p[2]:p[1];
+ ITEMS.push({id:l+u+"_"+j,l,u,nm,e:p[0],t:p[1],r:p[2],ta:p[3],k:mainText.split(" ").length>1?"s":"w"});
+})));
+
+// Helper: For Hindi, always show Roman pronunciation first (no need to read Devanagari!)
+const disp=x=>x.l==="hi"?x.r:x.t;
+const subScript=x=>x.l==="hi"?`<div class="dv-sub">இந்தி எழுத்து: ${x.t}</div>`:`<div class="r">${x.r}</div>`;
+const normTok=s=>s.replace(/[?!.,]/g,"").trim().toLowerCase();
+
 const INT=[0,1,3,7,14,30],PR=["சூப்பர்!","அருமை!","சரி!","கலக்கிட்ட!"];
 const pad=n=>String(n).padStart(2,"0"),key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),today=()=>key(new Date());
 const addDays=(k,n)=>{const[y,m,d]=k.split("-").map(Number);return key(new Date(y,m-1,d+n))};
@@ -164,16 +196,29 @@ const known=l=>of(l).filter(x=>(S.cards[x.id]||{box:0}).box>=3).length;
 const due=()=>of().filter(x=>S.cards[x.id]&&S.cards[x.id].due<=today());
 const curUnit=()=>{for(let u=0;u<6;u++)if(!LS().done[u])return u;return 6};
 function streak(l){let k=today(),n=0;if(!dy(k,l))k=addDays(k,-1);while(dy(k,l)>0){n++;k=addDays(k,-1)}return n}
-function say(x){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.t);u.lang=x.l==="hi"?"hi-IN":"en-IN";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+
+function say(x,onEnd){
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(x.t);
+  u.lang=x.l==="hi"?"hi-IN":"en-IN";
+  u.rate=.85;
+  if(onEnd){u.onend=onEnd;u.onerror=onEnd;}
+  speechSynthesis.speak(u);
+ }catch(e){if(onEnd)onEnd();}
+}
 function beep(ok){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=ok?660:200;g.gain.value=.07;o.start();o.stop(ac.currentTime+.12)}catch(e){}}
 function glog(){const k=LG+today();return S.log[k]||(S.log[k]={n:0,ok:0,s:0,w:{},u:{}})}
 function tick(){const g=glog(),now=Date.now();g.s+=Math.min(90,(now-(P.lt||now))/1000);P.lt=now}
 function tabs(){$("#tabs").innerHTML=[["home","வகுப்பு"],["rep","அறிக்கை"],["talk","பேசு"]].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${n}</button>`).join("");$("#tabs").style.display=P||!LG?"none":"flex";$("#note").style.display=P?"none":"block"}
+
 function mhome(){
- const t=l=>{const n=Object.keys(S.L[l].done).length;return `<button class="tile ${l}" data-l="${l}"><span class="glyph ${l==="hi"?"dv":""}">${l==="hi"?"अ":"A"}</span><b>${l==="hi"?"हिन्दी":"English"}</b><span>வகுப்பு ${n}/6 · 🔥 ${streak(l)}</span><span>📚 ${known(l)} தெரியும் · ⭐ ${S.xp[l]}</span></button>`};
+ endCall();
+ const t=l=>{const n=Object.keys(S.L[l].done).length;return `<button class="tile ${l}" data-l="${l}"><span class="glyph ${l==="hi"?"dv":""}">${l==="hi"?"अ":"A"}</span><b>${l==="hi"?"Hindi (பேச்சு)":"English"}</b><span>வகுப்பு ${n}/6 · 🔥 ${streak(l)}</span><span>📚 ${known(l)} தெரியும் · ⭐ ${S.xp[l]}</span></button>`};
  v.innerHTML=`<p class="sub" style="margin-bottom:12px">எதைக் கற்கப் போகிறீர்கள்?</p><div class="tiles">${t("hi")}${t("en")}</div>`;
  v.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{location.hash=b.dataset.l==="hi"?"hindi":"english";LG=b.dataset.l;tab="home";show()});
 }
+
 function lhome(){
  const L=LS(),hi=LG==="hi";
  if(!hi&&!L.pl){v.innerHTML=`<div class="card"><div class="em">📝</div><b>முதலில் உங்கள் ஆங்கில நிலையைச் சோதிப்போம்</b><p class="sub">10 எளிய கேள்விகள். தெரிந்ததைத் தவிர்த்து, உங்களுக்குப் பொருத்தமான வகுப்பிலிருந்து தொடங்குவோம்.</p></div><button class="btn" id="pt">சோதனை தொடங்கு</button><p style="text-align:center"><button class="reset" id="skip">தவிர்த்து முதலிலிருந்து தொடங்கு</button></p>`;$("#pt").onclick=place;$("#skip").onclick=()=>{L.pl={s:0,n:0};L.d0=today();save();show()};return}
@@ -181,8 +226,8 @@ function lhome(){
  let day=1,k=L.d0;while(k<today()){k=addDays(k,1);day++}
  const cu=curUnit(),dn=Object.keys(L.done).length,dd=due().length,names=U[LG];
  let h=`<div class="stats"><div class="st"><b>📅 ${Math.min(day,7)}/7</b><span>நாள்</span></div><div class="st"><b>🔥 ${streak()}</b><span>தொடர்</span></div><div class="st"><b>⭐ ${S.xp[LG]}</b><span>${known()}/${of().length} தெரியும்</span></div></div>`;
- if(cu<6)h+=`<div class="box"><b>இன்றைய வகுப்பு: ${names[cu][0]}</b><p class="sub">முதலில் கற்றுக்கொடுப்பேன், பிறகு விளையாட்டு. 70% சரி என்றால் அடுத்த வகுப்பு திறக்கும்.</p><button class="btn" data-u="${cu}">வகுப்பு தொடங்கு</button></div>`;
- else h+=`<div class="box"><b>🎉 6 வகுப்புகளும் முடிந்தன!</b><p class="sub">மீள்பார்வை செய்து பேசிப் பழகுங்கள்.</p></div>`;
+ if(cu<6)h+=`<div class="box"><b>இன்றைய வகுப்பு: ${names[cu][0]}</b><p class="sub">${hi?"எழுத்து படிக்க வேண்டியதில்லை — கேட்டு, உச்சரித்துப் பழகுவோம்.":"முதலில் கற்றுக்கொடுப்பேன், பிறகு விளையாட்டு."} 70% சரி என்றால் அடுத்த வகுப்பு திறக்கும்.</p><button class="btn" data-u="${cu}">வகுப்பு தொடங்கு</button></div>`;
+ else h+=`<div class="box"><b>🎉 6 வகுப்புகளும் முடிந்தன!</b><p class="sub">மீள்பார்வை செய்து ஃபோன் கால் போலப் பேசிப் பழகுங்கள்.</p></div>`;
  if(dd)h+=`<div class="box"><b>மீள்பார்வை: ${dd} உருப்படிகள்</b><p class="sub">மறப்பதற்குள் மீண்டும் பார்ப்போம்.</p><button class="btn alt" id="rv">மீள்பார்வை செய்</button></div>`;
  if(dn>=3||day>=7)h+=`<div class="box"><b>வாரச் சோதனை</b><p class="sub">${L.wk.length?"கடைசி மதிப்பெண்: "+L.wk[L.wk.length-1].s+"/10":"இதுவரை கற்றதில் 10 கேள்விகள்"}</p><button class="btn alt" id="wk">சோதனை தொடங்கு</button></div>`;
  h+=`<h2 style="font-size:1.05rem;margin:16px 0 8px">வகுப்புகள்</h2>`+names.map((n,u)=>`<div class="row"><span class="st2">${L.done[u]!=null?"✅":u<=cu?"▶️":"🔒"}</span><div class="tx"><b>${n[0]}</b><div class="sub">${L.done[u]!=null?L.done[u]+"%":u<=cu?"திறந்துள்ளது":"பூட்டியுள்ளது"}</div></div>${L.done[u]!=null?`<button class="chip" data-u="${u}">மீண்டும்</button>`:""}</div>`).join("");
@@ -190,6 +235,7 @@ function lhome(){
  v.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>cls(+b.dataset.u));
  if($("#rv"))$("#rv").onclick=review;if($("#wk"))$("#wk").onclick=week;
 }
+
 const kinds=x=>{const t=["mcq","listen","pic","speak"];if(x.k==="s")t.push("build","build");return t};
 const pick=x=>{const t=kinds(x);return t[Math.floor(Math.random()*t.length)]};
 function cls(u){
@@ -203,31 +249,44 @@ function week(){
  P={kind:"week",q:it.map(x=>({x,ty:"mcq"})),i:0,ok:0,xp:0,combo:0,ft:0,fn:0,lt:Date.now()};ex();
 }
 const dis=x=>sh(ITEMS.filter(y=>y.l===x.l&&y.k===x.k&&y.id!==x.id)).slice(0,3);
+
 function ex(){
  tabs();const c=P.q[P.i];if(!c)return fin();
- const x=c.x,hi=x.l==="hi",dv=hi?"dv":"";
- let h=`<div class="top"><button class="xb" id="quit">‹ பின்செல்</button><div class="prog"><i style="width:${P.i/P.q.length*100}%"></i></div><span>${P.combo>1?"🔥"+P.combo:""}</span></div><span class="tag ${hi?"th":"te"}">${hi?"हिन्दी":"English"} · ${x.nm}</span>`;
+ const x=c.x,hi=x.l==="hi";
+ let h=`<div class="top"><button class="xb" id="quit">‹ பின்செல்</button><div class="prog"><i style="width:${P.i/P.q.length*100}%"></i></div><span>${P.combo>1?"🔥"+P.combo:""}</span></div><span class="tag ${hi?"th":"te"}">${hi?"Hindi பேச்சு":"English"} · ${x.nm}</span>`;
  if(c.ty==="learn"){
-  v.innerHTML=h+`<div class="card"><p class="sub">${c.r?"மீண்டும் கவனியுங்கள்":"கேளுங்கள், மூன்று முறை உரக்கச் சொல்லுங்கள்"}</p><div class="em">${x.e}</div><div class="big ${dv}">${x.t}</div><div class="r">${x.r}</div><button class="say" id="sp" aria-label="கேள்">🔊</button><hr><div class="ta">${x.ta}</div></div><button class="btn" id="go">சொன்னேன்</button>`;
+  v.innerHTML=h+`<div class="card"><p class="sub">${c.r?"மீண்டும் கவனியுங்கள்":"கேளுங்கள், மூன்று முறை உரக்கச் சொல்லுங்கள்"}</p><div class="em">${x.e}</div><div class="big">${disp(x)}</div>${subScript(x)}<button class="say" id="sp" aria-label="கேள்" style="margin-top:8px">🔊</button><hr><div class="ta">${x.ta}</div></div><button class="btn" id="go">சொன்னேன்</button>`;
   say(x);$("#sp").onclick=()=>say(x);
   $("#go").onclick=()=>{tick();if(!S.cards[x.id])S.cards[x.id]={box:0,due:today()};if(!c.r){S.xp[LG]+=5;P.xp+=5}save();P.i++;ex()};
  }else if(["mcq","listen","pic"].includes(c.ty)){
   const L=c.ty==="listen",pc=c.ty==="pic",o=sh([x,...dis(x)]);
-  v.innerHTML=h+`<div class="card">${L?`<p class="sub">கேட்டு, அர்த்தம் தேர்வு செய்யுங்கள்</p><button class="say" id="sp" aria-label="கேள்">🔊</button>`:pc?`<p class="sub">இந்தப் படத்துக்கு எது சரி?</p><div class="em">${x.e}</div>`:`<p class="sub">இது ${hi?"இந்தியில்":"ஆங்கிலத்தில்"} என்ன?</p><div class="ta">${x.ta}</div>`}</div><div class="opts">${o.map(y=>`<button class="opt ${!L?dv:""}" data-id="${y.id}">${L?y.ta:y.t}</button>`).join("")}</div><div id="fb"></div>`;
+  v.innerHTML=h+`<div class="card">${L?`<p class="sub">கேட்டு, அர்த்தம் தேர்வு செய்யுங்கள்</p><button class="say" id="sp" aria-label="கேள்">🔊</button>`:pc?`<p class="sub">இந்தப் படத்துக்கு எது சரி?</p><div class="em">${x.e}</div>`:`<p class="sub">இது ${hi?"இந்தியில்":"ஆங்கிலத்தில்"} என்ன?</p><div class="ta">${x.ta}</div>`}</div><div class="opts">${o.map(y=>`<button class="opt" data-id="${y.id}">${L?y.ta:disp(y)}</button>`).join("")}</div><div id="fb"></div>`;
   if(L){say(x);$("#sp").onclick=()=>say(x)}
   v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{v.querySelectorAll(".opt").forEach(z=>{z.disabled=true;if(z.dataset.id===x.id)z.classList.add("ok")});const ok=b.dataset.id===x.id;if(!ok)b.classList.add("no");ans(ok)});
  }else if(c.ty==="build"){
-  const tk=x.t.split(" "),bank=sh(tk.map((w,i)=>({w,i}))),sel=[];
-  const draw=()=>{$("#ln").innerHTML=sel.map(k=>`<button class="w ${dv}" data-r="${k}">${tk[k]}</button>`).join("");$("#bk").innerHTML=bank.map(b=>`<button class="w ${dv} ${sel.includes(b.i)?"u":""}" data-a="${b.i}" ${sel.includes(b.i)?"disabled":""}>${b.w}</button>`).join("");$("#ck").disabled=sel.length!==tk.length;
-   v.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{sel.splice(sel.indexOf(+b.dataset.r),1);draw()});v.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{sel.push(+b.dataset.a);draw()})};
+  // Build sentence using Roman pronunciation words for Hindi so user never has to read Devanagari!
+  const target=disp(x);
+  const tk=target.split(" "),bank=sh(tk.map((w,i)=>({w,i}))),sel=[];
+  const draw=()=>{
+   $("#ln").innerHTML=sel.map(k=>`<button class="w" data-r="${k}">${tk[k]}</button>`).join("");
+   $("#bk").innerHTML=bank.map(b=>`<button class="w ${sel.includes(b.i)?"u":""}" data-a="${b.i}" ${sel.includes(b.i)?"disabled":""}>${b.w}</button>`).join("");
+   $("#ck").disabled=sel.length!==tk.length;
+   v.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{sel.splice(sel.indexOf(+b.dataset.r),1);draw()});
+   v.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{sel.push(+b.dataset.a);draw()});
+  };
   v.innerHTML=h+`<div class="card"><p class="sub">சரியான வரிசையில் அமையுங்கள்</p><div class="ta">${x.ta}</div></div><div class="line" id="ln"></div><div class="bank" id="bk"></div><button class="btn" id="ck" disabled>சரிபார்</button><div id="fb"></div>`;
-  draw();$("#ck").onclick=()=>{const ok=sel.map(k=>tk[k]).join(" ")===x.t;v.querySelectorAll(".w").forEach(z=>z.disabled=true);$("#ck").style.display="none";ans(ok)};
+  draw();
+  $("#ck").onclick=()=>{
+   const ok=sel.map(k=>normTok(tk[k])).join(" ")===normTok(target);
+   v.querySelectorAll(".w").forEach(z=>z.disabled=true);$("#ck").style.display="none";ans(ok);
+  };
  }else{
-  v.innerHTML=h+`<div class="card"><p class="sub">உரக்கச் சொல்லுங்கள்: ${hi?"இந்தியில்":"ஆங்கிலத்தில்"}</p><div class="ta">${x.ta}</div></div><button class="btn" id="sh">பதிலைக் காட்டு</button><div id="fb"></div>`;
-  $("#sh").onclick=()=>{say(x);$("#sh").style.display="none";$("#fb").innerHTML=`<div class="card"><div class="big ${dv}">${x.t}</div><div class="r">${x.r}</div></div><div class="two"><button class="btn bad" id="no">மறந்துவிட்டேன்</button><button class="btn ok" id="yes">சொன்னேன்</button></div>`;$("#yes").onclick=()=>ans(true,1);$("#no").onclick=()=>ans(false,1)};
+  v.innerHTML=h+`<div class="card"><p class="sub">உரக்கச் சொல்லுங்கள்: ${hi?"இந்தியில்":"ஆங்கிலத்தில்"}</p><div class="ta">${x.ta}</div></div><button class="btn" id="sh">பதிலைக் காட்டு & கேள்</button><div id="fb"></div>`;
+  $("#sh").onclick=()=>{say(x);$("#sh").style.display="none";$("#fb").innerHTML=`<div class="card"><div class="big">${disp(x)}</div>${subScript(x)}</div><div class="two"><button class="btn bad" id="no">மறந்துவிட்டேன்</button><button class="btn ok" id="yes">சொன்னேன்</button></div>`;$("#yes").onclick=()=>ans(true,1);$("#no").onclick=()=>ans(false,1)};
  }
  $("#quit").onclick=()=>{P=null;show()};
 }
+
 function ans(ok,skip){
  const c=P.q[P.i],x=c.x,d=S.cards[x.id]||{box:0},g=glog();tick();
  if(!c.r){P.fn++;if(ok)P.ft++}
@@ -235,9 +294,10 @@ function ans(ok,skip){
  if(ok){d.box=Math.min(5,d.box+1);d.due=addDays(today(),INT[d.box]);P.ok++;P.combo++;P.xp+=10;S.xp[LG]+=10;g.ok++;uu.ok++}
  else{d.box=0;d.due=today();P.combo=0;g.w[x.id]=(g.w[x.id]||0)+1;if(P.kind==="class"||P.kind==="review")P.q.push({x,ty:"learn",r:1},{x,ty:pick(x),r:1})}
  S.cards[x.id]=d;save();beep(ok);if(!skip||!ok)say(x);
- $("#fb").innerHTML=`<div class="fb ${ok?"g":"b"}"><b>${ok?PR[Math.floor(Math.random()*PR.length)]+(P.combo>2?" 🔥 "+P.combo:""):"சரியான பதில்:"}</b>${ok?"":`<div class="${x.l==="hi"?"dv":""}" style="font-size:1.2rem">${x.t}</div><div>${x.ta}</div>`}<button class="btn" id="nx">தொடரு</button></div>`;
+ $("#fb").innerHTML=`<div class="fb ${ok?"g":"b"}"><b>${ok?PR[Math.floor(Math.random()*PR.length)]+(P.combo>2?" 🔥 "+P.combo:""):"சரியான பதில்:"}</b>${ok?"":`<div style="font-size:1.25rem;font-weight:800">${disp(x)}</div><div>${x.ta}</div>${x.l==="hi"?`<div class="dv-sub">${x.t}</div>`:""}`}<button class="btn" id="nx">தொடரு</button></div>`;
  $("#nx").focus();$("#nx").onclick=()=>{P.i++;ex()};
 }
+
 function fin(){
  const L=LS(),sc=P.fn?Math.round(P.ft/P.fn*100):0;let msg="",nxt="";
  if(P.kind==="class"){
@@ -253,6 +313,7 @@ function fin(){
  if(nxt)$("#nc").onclick=()=>cls(P.u+1);
  $("#fn").onclick=()=>{P=null;tab="rep";show()};
 }
+
 function place(){P={kind:"place",i:0,ok:0,q:PT.map(s=>s.split("|"))};pq()}
 function pq(){
  const L=LS();tabs();
@@ -266,6 +327,7 @@ function pq(){
  v.innerHTML=`<div class="top"><div class="prog"><i style="width:${P.i/P.q.length*100}%"></i></div><span>${P.i+1}/${P.q.length}</span></div><div class="card"><p class="sub">இதன் அர்த்தம் என்ன?</p><div class="big">${q[0]}</div></div><div class="opts">${o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join("")}<button class="opt" data-i="-1">தெரியாது</button></div>`;
  v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.textContent===q[1])P.ok++;P.i++;pq()});
 }
+
 function rep(){
  const t=today(),g=S.log[LG+t]||{n:0,ok:0,s:0,w:{},u:{}},y=S.log[LG+addDays(t,-1)],L=LS(),acc=o=>o&&o.n?Math.round(o.ok/o.n*100):0;
  const days=[6,5,4,3,2,1,0].map(n=>{const k=addDays(t,-n),o=S.log[LG+k];return{k,n:o?o.n:0,w:o?o.w:{}}}),mx=Math.max(1,...days.map(d=>d.n));
@@ -282,38 +344,216 @@ function rep(){
  const tot=of().length;
  v.innerHTML=`<div class="box"><b>இன்றைய அறிக்கை</b><div class="stats" style="margin:10px 0 0"><div class="st"><b>${g.n}</b><span>பயிற்சிகள்</span></div><div class="st"><b>${acc(g)}%</b><span>துல்லியம்</span></div><div class="st"><b>${mins} நிமி</b><span>நேரம்</span></div></div></div>
  <div class="box"><b>கடந்த 7 நாட்கள்</b><div class="bars">${days.map(d=>`<div><i style="height:${d.n/mx*70}px"></i>${d.k.slice(8)}</div>`).join("")}</div><p class="sub">📚 ${known()}/${tot} நன்கு தெரியும் · 🔥 ${streak()} நாள் தொடர்</p></div>
- <div class="box"><b>என்ன மேம்பட்டது / என்ன செய்ய வேண்டும்</b>${L1.map(s=>`<div class="ln">${s}</div>`).join("")}${weak.length?`<div class="ln">⚠️ இவற்றை மீண்டும் பாருங்கள்:</div>`+weak.map(x=>`<div class="ln">${x.e} <span class="${x.l==="hi"?"dv":""}">${x.t}</span> = ${x.ta} <button class="say" data-s="${x.id}" style="width:34px;height:34px">🔊</button></div>`).join(""):""}</div>
- <div class="box"><b>வார முன்னேற்றம்</b><p class="sub">${L.pl&&L.pl.n?`தொடக்கச் சோதனை: ${L.pl.s}/${L.pl.n}<br>`:LG==="hi"?"இந்தி: பூஜ்யத்திலிருந்து தொடக்கம்<br>":""}${L.wk.length?L.wk.map(w=>`${w.d}: ${w.s}/10`).join("<br>"):"வாரச் சோதனை இன்னும் எடுக்கவில்லை."}<br>வகுப்புகள் முடிந்தவை: ${Object.keys(L.done).length}/6</p></div>`;
+ <div class="box"><b>என்ன மேம்பட்டது / என்ன செய்ய வேண்டும்</b>${L1.map(s=>`<div class="ln">${s}</div>`).join("")}${weak.length?`<div class="ln">⚠️ இவற்றை மீண்டும் பாருங்கள்:</div>`+weak.map(x=>`<div class="ln">${x.e} <b>${disp(x)}</b> = ${x.ta} <button class="say" data-s="${x.id}" style="width:34px;height:34px">🔊</button></div>`).join(""):""}</div>
+ <div class="box"><b>வார முன்னேற்றம்</b><p class="sub">${L.pl&&L.pl.n?`தொடக்கச் சோதனை: ${L.pl.s}/${L.pl.n}<br>`:LG==="hi"?"இந்தி: பேச்சுப் பயிற்சி (பூஜ்யத்திலிருந்து தொடக்கம்)<br>":""}${L.wk.length?L.wk.map(w=>`${w.d}: ${w.s}/10`).join("<br>"):"வாரச் சோதனை இன்னும் எடுக்கவில்லை."}<br>வகுப்புகள் முடிந்தவை: ${Object.keys(L.done).length}/6</p></div>`;
  v.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>say(ITEMS.find(x=>x.id===b.dataset.s)));
 }
+
+/* ====== PHONE CALL STYLE VOICE AI ====== */
 let CH={hi:[],en:[]},T="அறிமுகம்",DH;
 const TPC={"அறிமுகம்":"meeting someone and introducing yourself","கடையில்":"shopping and asking prices","உணவகத்தில்":"ordering food","பயணம்":"travel and asking directions","வேலை":"work and daily routine"};
-function drawLog(){const L=$("#log");if(!L)return;L.innerHTML="";CH[LG].forEach(m=>{const d=document.createElement("div");d.className="msg "+m.role;d.textContent=m.content;if(m.role==="assistant"&&m.content){const b=document.createElement("button");b.className="say";b.textContent="🔊";b.onclick=()=>say({t:m.content.split("\n")[0],l:LG});d.append(b)}L.append(d)})}
-async function ask(txt){
- const e=$("#err"),sm=await claude.use("sample");
- if(!sm){e.textContent="இந்த வசதி இங்கே கிடைக்கவில்லை.";return}
- const hi=LG==="hi",h=CH[LG];if(txt)h.push({role:"user",content:txt});
- const kn=of().filter(x=>(S.cards[x.id]||{box:-1}).box>=0).slice(0,25).map(x=>x.t).join("; ");
- const p=`You are a friendly ${hi?"Hindi":"English"} tutor for a Tamil-speaking beginner. Topic: ${TPC[T]}. Reply in exactly 4 short lines: 1) one simple ${hi?"Hindi (Devanagari)":"English"} sentence ending with a question; 2) its pronunciation in ${hi?"Roman letters":"Tamil script"}; 3) its Tamil meaning; 4) in Tamil: if the learner made a mistake, give the corrected sentence, otherwise praise in a few words. Under 8 words per sentence; prefer words the learner has studied: ${kn}. No markdown.\n\n${h.slice(-8).map(m=>(m.role==="user"?"Learner: ":"Tutor: ")+m.content).join("\n")||"(Begin with a greeting and a first question.)"}\nTutor:`;
- e.textContent="…";const live={role:"assistant",content:""};h.push(live);
- try{const r=await sm(p,{cache:false,onText:({text})=>{live.content=text;drawLog()}});live.content=r.text;e.textContent="";const g=glog();g.n+=0;g.s+=20;save()}
- catch(x){h.pop();e.textContent=x&&x.code==="not_granted"?"அனுமதி தேவை.":"மீண்டும் முயற்சிக்கவும்."}
- drawLog();
+let callOn=false,callMuted=false,callState="idle",callSecs=0,callTimerId=null,recog=null,showType=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+function fmtTime(s){return pad(Math.floor(s/60))+":"+pad(s%60)}
+function setCallUI(state,liveText){
+ callState=state;
+ const av=$("#cAv"),st=$("#cSt"),lv=$("#cLv"),tm=$("#cTm");
+ if(!av)return;
+ av.className="call-avatar "+(callOn?state:"");
+ const labels={
+  idle:"அழைப்பு தொடங்க பச்சை பட்டனை அழுத்துங்கள்",
+  listening:"கேட்கிறேன்… பேசுங்கள் 🎤",
+  thinking:"சிந்திக்கிறேன்… ⏳",
+  speaking:"ஆசிரியர் பேசுகிறார்… 🔊",
+  muted:"மைக் அணைந்துள்ளது (Mute)"
+ };
+ st.textContent=callOn?(callMuted&&state==="listening"?labels.muted:labels[state]||""):labels.idle;
+ if(lv&&liveText!==undefined)lv.textContent=liveText;
+ if(tm)tm.textContent=callOn?"அழைப்பில் · "+fmtTime(callSecs):"AI தொலைபேசி உரையாடல்";
 }
+
+function stopRecog(){
+ if(recog){try{recog.onend=null;recog.stop()}catch(e){}recog=null}
+}
+
+function startListening(){
+ if(!callOn||callMuted)return;
+ if(!SR){setCallUI("idle","இந்த browser-ல் நேரடி குரல் வசதி இல்லை. Chrome பயன்படுத்துங்கள் அல்லது கீழே Type செய்யுங்கள்.");return}
+ stopRecog();
+ const r=new SR();
+ recog=r;
+ r.lang=LG==="hi"?"hi-IN":"en-IN";
+ r.interimResults=true;
+ r.continuous=false;
+ let finalTxt="";
+ setCallUI("listening","");
+ r.onresult=e=>{
+  let interim="";
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   const tr=e.results[i][0].transcript;
+   if(e.results[i].isFinal)finalTxt+=tr+" ";
+   else interim+=tr;
+  }
+  const lv=$("#cLv");if(lv)lv.textContent="🗣️ "+(finalTxt+interim).trim();
+ };
+ r.onerror=e=>{
+  if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+   setCallUI("idle","மைக் அனுமதி தேவை (Allow Microphone).");
+   callOn=false;renderCallCtrls();
+  }
+ };
+ r.onend=()=>{
+  const txt=finalTxt.trim();
+  recog=null;
+  if(!callOn)return;
+  if(txt){ask(txt,true)}
+  else if(!callMuted&&callState==="listening"){
+   // restart listening seamlessly like a phone call
+   setTimeout(()=>{if(callOn&&!callMuted&&callState==="listening")startListening()},300);
+  }
+ };
+ try{r.start()}catch(e){}
+}
+
+function startCall(){
+ callOn=true;callMuted=false;callSecs=0;
+ clearInterval(callTimerId);
+ callTimerId=setInterval(()=>{callSecs++;const tm=$("#cTm");if(tm&&callOn)tm.textContent="அழைப்பில் · "+fmtTime(callSecs)},1000);
+ renderCallCtrls();
+ if(CH[LG].length===0)ask("",true);
+ else startListening();
+}
+
+function endCall(){
+ callOn=false;callMuted=false;
+ clearInterval(callTimerId);callTimerId=null;
+ stopRecog();
+ try{speechSynthesis.cancel()}catch(e){}
+ if($("#cAv")){setCallUI("idle","");renderCallCtrls()}
+}
+
+function renderCallCtrls(){
+ const ct=$("#cCtrls");if(!ct)return;
+ if(!callOn){
+  ct.innerHTML=`<button class="cbtn start" id="cStart" aria-label="அழைப்பைத் தொடங்கு">📞</button>`;
+  $("#cStart").onclick=startCall;
+ }else{
+  ct.innerHTML=`<button class="cbtn mic ${callMuted?"muted":""}" id="cMute" aria-label="மைக்">${callMuted?"🔇":"🎤"}</button>
+  <button class="cbtn end" id="cEnd" aria-label="அழைப்பை முடி">📵</button>`;
+  $("#cMute").onclick=()=>{
+   callMuted=!callMuted;
+   if(callMuted){stopRecog();setCallUI("listening","")}
+   else startListening();
+   renderCallCtrls();
+  };
+  $("#cEnd").onclick=endCall;
+ }
+}
+
+function drawLog(){
+ const L=$("#log");if(!L)return;L.innerHTML="";
+ CH[LG].forEach(m=>{
+  const d=document.createElement("div");d.className="msg "+m.role;d.textContent=m.content;
+  if(m.role==="assistant"&&m.content){
+   const b=document.createElement("button");b.className="say";b.textContent="🔊";
+   b.onclick=()=>{
+    const first=m.content.split("\n")[0];
+    // For Hindi, speak the first line (Devanagari or Roman)
+    say({t:first,l:LG});
+   };
+   d.append(document.createElement("br"),b);
+  }
+  L.append(d);
+ });
+}
+
+async function ask(txt,isCall){
+ const e=$("#err");
+ let sm=null;
+ try{if(window.claude&&claude.use)sm=await claude.use("sample")}catch(err){}
+ if(!sm){
+  if(e)e.textContent="இந்த AI வசதி Claude app-ல் மட்டுமே இயங்கும்.";
+  if(isCall)setCallUI("idle","");
+  return;
+ }
+ const hi=LG==="hi",h=CH[LG];if(txt)h.push({role:"user",content:txt});
+ const kn=of().filter(x=>(S.cards[x.id]||{box:-1}).box>=0).slice(0,25).map(x=>disp(x)).join("; ");
+ const p=`You are a friendly ${hi?"Hindi":"English"} phone-call speaking tutor for a Tamil-speaking beginner who does NOT read Hindi Devanagari script. Topic: ${TPC[T]}. Keep it like a natural, short phone conversation. Reply in exactly 4 short lines:
+1) one simple ${hi?"Hindi sentence in Roman letters (e.g., Aap kaise hain?)":"English sentence"} ending with a question;
+2) ${hi?"the same Hindi sentence in Devanagari script so my app can pronounce it accurately":"its pronunciation in Tamil script"};
+3) its Tamil meaning;
+4) in Tamil: if the learner made a mistake, give the corrected spoken sentence, otherwise praise in a few words.
+Under 8 words per sentence; prefer words the learner studied: ${kn}. No markdown.\n\n${h.slice(-8).map(m=>(m.role==="user"?"Learner: ":"Tutor: ")+m.content).join("\n")||"(Begin with a friendly phone greeting and a simple first question.)"}\nTutor:`;
+ if(e)e.textContent="";
+ if(isCall){stopRecog();setCallUI("thinking","")}
+ const live={role:"assistant",content:""};h.push(live);drawLog();
+ try{
+  const r=await sm(p,{cache:false,onText:({text})=>{live.content=text;drawLog()}});
+  live.content=r.text;
+  const g=glog();g.s+=20;save();
+  drawLog();
+  if(isCall&&callOn){
+   const lines=live.content.split("\n").map(s=>s.trim()).filter(Boolean);
+   // For Hindi, line 2 is Devanagari for clear hi-IN TTS; for English line 1 is English
+   const speakLine=(hi&&lines[1])?lines[1]:(lines[0]||live.content);
+   setCallUI("speaking",lines[0]||"");
+   say({t:speakLine,l:LG},()=>{
+    if(callOn&&!callMuted)startListening();
+    else if(callOn)setCallUI("listening","");
+   });
+  }
+ }catch(x){
+  h.pop();
+  if(e)e.textContent=x&&x.code==="not_granted"?"அனுமதி தேவை.":"மீண்டும் முயற்சிக்கவும்.";
+  if(isCall&&callOn)setCallUI("listening","");
+  drawLog();
+ }
+}
+
 function talk(){
  const hi=LG==="hi";
- v.innerHTML=`<p class="sub" style="margin-bottom:10px">AI ஆசிரியருடன் ${hi?"இந்தியில்":"ஆங்கிலத்தில்"} பேசிப் பழகுங்கள். ஒரு தலைப்பைத் தேர்வு செய்யுங்கள்.</p><div class="chips">${Object.keys(TPC).map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t===T}">${t}</button>`).join("")}</div><div id="log"></div><div style="display:flex;gap:8px;margin-top:10px"><input id="inp" class="inp" placeholder="${hi?"हिंदी में जवाब लिखें":"Type your reply in English"}"><button class="say" id="mic" style="display:none" aria-label="பேசு">🎤</button><button class="say" id="snd" aria-label="அனுப்பு">➤</button></div><p class="sub" id="err"></p>`;
+ v.innerHTML=`
+ <div class="chips">${Object.keys(TPC).map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t===T}">${t}</button>`).join("")}</div>
+ <div class="call-box">
+  <div class="call-avatar" id="cAv">${hi?"🇮🇳":"🧑‍🏫"}</div>
+  <div class="call-status" id="cSt"></div>
+  <div class="call-timer" id="cTm">AI தொலைபேசி உரையாடல்</div>
+  <div class="call-live" id="cLv"></div>
+  <div class="call-ctrls" id="cCtrls"></div>
+  <button class="toggle-type" id="tgType">${showType?"தட்டச்சுப் பெட்டியை மறை":"⌨️ தட்டச்சு செய்ய"}</button>
+ </div>
+ <div id="typeBox" style="display:${showType?"flex":"none"};gap:8px;margin-bottom:10px">
+  <input id="inp" class="inp" placeholder="${hi?"Roman Hindi-ல் பதில் (எ.கா. Main theek hoon)":"Type your reply in English"}">
+  <button class="say" id="mic" style="display:none" aria-label="பேசு">🎤</button>
+  <button class="say" id="snd" aria-label="அனுப்பு">➤</button>
+ </div>
+ <p class="sub" id="err"></p>
+ <div id="log" style="margin-top:8px"></div>`;
  drawLog();
- v.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{T=b.dataset.t;CH[LG]=[];talk();ask("")});
- const go=()=>{const i=$("#inp"),t=i.value.trim();if(t){i.value="";ask(t)}};
+ renderCallCtrls();
+ setCallUI(callOn?callState:"idle","");
+ $("#tgType").onclick=()=>{showType=!showType;$("#typeBox").style.display=showType?"flex":"none";$("#tgType").textContent=showType?"தட்டச்சுப் பெட்டியை மறை":"⌨️ தட்டச்சு செய்ய"};
+ v.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+  T=b.dataset.t;CH[LG]=[];
+  if(callOn){drawLog();ask("",true)}else{talk()}
+ });
+ const go=()=>{const i=$("#inp"),t=i.value.trim();if(t){i.value="";ask(t,callOn)}};
  $("#snd").onclick=go;$("#inp").onkeydown=e=>{if(e.key==="Enter")go()};
- claude.use("dictation").then(d=>{if(!d)return;const m=$("#mic");if(m){m.style.display="";m.onclick=()=>d.start().catch(()=>{})}if(!DH){DH=1;d.onFinal(({text})=>{const i=$("#inp");if(i)i.value+=(i.value?" ":"")+text})}}).catch(()=>{});
+ try{if(window.claude&&claude.use)claude.use("dictation").then(d=>{if(!d)return;const m=$("#mic");if(m){m.style.display="";m.onclick=()=>d.start().catch(()=>{})}if(!DH){DH=1;d.onFinal(({text})=>{const i=$("#inp");if(i)i.value+=(i.value?" ":"")+text})}}).catch(()=>{})}catch(e){}
 }
-function show(){tabs();if(!LG){mhome();return}({home:lhome,rep,talk})[tab]();v.insertAdjacentHTML("afterbegin",`<button class="back" id="back">‹ முகப்பு · ${LG==="hi"?"हिन्दी":"English"}</button>`);$("#back").onclick=()=>{location.hash="home";LG=null;P=null;tab="home";show()}}
+
+function show(){
+ if(tab!=="talk")endCall();
+ tabs();if(!LG){mhome();return}
+ ({home:lhome,rep,talk})[tab]();
+ v.insertAdjacentHTML("afterbegin",`<button class="back" id="back">‹ முகப்பு · ${LG==="hi"?"Hindi":"English"}</button>`);
+ $("#back").onclick=()=>{endCall();location.hash="home";LG=null;P=null;tab="home";show()};
+}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;show()};
 $("#reset").onclick=()=>{if(!$("#reset").dataset.s){$("#reset").dataset.s=1;$("#reset").textContent="உறுதி செய்ய மீண்டும் தட்டு";return}S={cards:{},log:{},L:{hi:{done:{},pl:null,d0:null,wk:[]},en:{done:{},pl:null,d0:null,wk:[]}},xp:{hi:0,en:0},t:0};save();$("#reset").dataset.s="";$("#reset").textContent="முன்னேற்றத்தை அழி";show()};
 const hl=()=>({hindi:"hi",english:"en"})[location.hash.slice(1)]||null;
-addEventListener("hashchange",()=>{const l=hl();if(l!==LG){LG=l;P=null;tab="home";show()}});
+addEventListener("hashchange",()=>{const l=hl();if(l!==LG){endCall();LG=l;P=null;tab="home";show()}});
 LG=hl();show();
 (async()=>{try{const d=await claude.use("db"),u=await claude.use("user");if(!d||!u)return;const id=await u.id();dbDoc=d.doc("data/users/"+id+"/state");const s=await dbDoc.get();
  if(!s.exists&&s.metadata&&s.metadata.fromCache)return;
